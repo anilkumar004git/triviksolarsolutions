@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>TrivikSolar</title>
+  
+  <!-- Premium Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary-green: #047857;
+      --primary-dark: #064e3b;
+      --accent-amber: #f59e0b;
+      --accent-gold: #d97706;
+      --deep-navy: #0f172a;
+      --bg-slate: #f8fafc;
+      --card-white: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+    }
+
+    /* Force canvas reset and auto height */
+    html, body {
+      width: 100% !important;
+      height: auto !important;
+      min-height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
+      overflow-y: visible !important;
+      background-color: var(--bg-slate);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;
+    }
+
+    * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Top Quick-Info Ribbon */
+    .top-bar {
+      background: var(--deep-navy);
+      color: #94a3b8;
+      padding: 10px 5%;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      width: 100%;
+    }
+    .top-bar a { color: #e2e8f0; text-decoration: none; margin-left: 10px; font-weight: 500; }
+    .top-bar a:hover { color: var(--accent-amber); }
+
+    /* Full-Bleed Hero Section */
+    .hero {
+      width: 100%;
+      position: relative;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(6, 78, 59, 0.85)),
+                  url('https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 60px 5% 70px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.3);
+    }
+    .badge-pill {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid var(--accent-amber);
+      color: #fef3c7;
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 6vw, 3.5rem); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 12px; color: #ffffff; }
+    .hero .tagline { font-size: clamp(1rem, 3vw, 1.4rem); color: #fde68a; font-weight: 600; font-style: italic; margin-bottom: 20px; }
+    .hero p { max-width: 800px; margin: 0 auto 30px; font-size: 1.05rem; color: #cbd5e1; }
+    
+    .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #000;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245, 158, 11, 0.6); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+
+    /* Wide Fluid Layout Wrapper */
+    .wrapper { 
+      width: 100%; 
+      max-width: 1400px; 
+      margin: 0 auto; 
+      padding: 40px 4% 100px; /* Extra bottom padding so floating buttons don't overlap forms */
+    }
+    .section-header { text-align: center; margin-bottom: 35px; }
+    .section-header h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); color: var(--deep-navy); font-weight: 800; margin-bottom: 8px; }
+    .section-header p { color: var(--text-muted); font-size: 1rem; }
+
+    /* Interactive Calculator Section */
+    .calc-card {
+      background: linear-gradient(135deg, #ffffff, #f1f5f9);
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 30px 4%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+      margin-bottom: 50px;
+      width: 100%;
+    }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; align-items: center; }
+    .calc-slider { width: 100%; accent-color: var(--primary-green); height: 10px; margin: 18px 0; cursor: pointer; }
+    .calc-val { font-size: 2rem; font-weight: 800; color: var(--primary-green); }
+    .res-box { background: var(--deep-navy); color: white; padding: 25px; border-radius: 14px; text-align: center; }
+    .res-box .big-num { font-size: 2.4rem; color: var(--accent-amber); font-weight: 800; }
+
+    /* Services Grid */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 50px; width: 100%; }
+    .service-card {
+      background: var(--card-white);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+      transition: all 0.3s ease;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(4, 120, 87, 0.12); border-color: var(--primary-green); }
+    .card-img { height: 190px; width: 100%; object-fit: cover; }
+    .card-body { padding: 20px; }
+    .card-body h3 { font-size: 1.25rem; color: var(--deep-navy); margin-bottom: 8px; font-weight: 700; }
+    .card-body p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Authorised Partners Section */
+    .partners-wrapper {
+      background: #ffffff;
+      padding: 35px 4%;
+      border-radius: 18px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+      margin-bottom: 50px;
+      width: 100%;
+    }
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 15px;
+      align-items: center;
+      margin-top: 25px;
+    }
+    .partner-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      transition: all 0.3s ease;
+    }
+    .partner-card:hover { background: #ffffff; border-color: var(--primary-green); box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+    .partner-card img { max-width: 110px; max-height: 45px; object-fit: contain; }
+
+    /* Contact Details & Form Grid */
+    .contact-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+      gap: 25px; 
+      width: 100%; 
+    }
+    .info-card, .form-card {
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 18px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+    .info-item { display: flex; gap: 14px; margin-bottom: 20px; align-items: flex-start; }
+    .info-item i { font-size: 1.3rem; color: var(--primary-green); background: #ecfdf5; padding: 12px; border-radius: 12px; }
+    
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; color: var(--deep-navy); }
+    .form-group input, .form-group select {
+      width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--primary-green); outline: none; }
+    .submit-btn {
+      width: 100%; background: var(--primary-green); color: white; border: none; padding: 14px;
+      font-weight: 700; border-radius: 8px; font-size: 1rem; cursor: pointer; transition: background 0.3s ease;
+    }
+    .submit-btn:hover { background: var(--primary-dark); }
+
+    /* Floating WhatsApp Button */
+    .floating-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25d366;
+      color: white;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      text-decoration: none;
+      z-index: 999;
+      transition: transform 0.3s ease;
+    }
+    .floating-btn:hover { transform: scale(1.1); }
+
+    /* Tablet Responsive Rules (Width < 900px) */
+    @media (max-width: 900px) {
+      .wrapper { padding: 30px 4% 90px; }
+      .services-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile Responsive Rules (Width < 600px) */
+    @media (max-width: 600px) {
+      .top-bar { justify-content: center; text-align: center; padding: 8px 3%; }
+      .top-bar div { width: 100%; text-align: center; }
+      .top-bar a { display: inline-block; margin: 4px 5px; }
+      .hero { padding: 40px 4% 50px; }
+      .hero h1 { font-size: 1.8rem; }
+      .hero p { font-size: 0.95rem; }
+      .cta-group { flex-direction: column; width: 100%; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+      .info-card, .form-card { padding: 20px 16px; }
+      .wrapper { padding: 20px 3% 100px; }
+      .partners-grid { grid-template-columns: repeat(2, 1fr); }
+      .floating-btn { width: 48px; height: 48px; font-size: 1.5rem; bottom: 15px; right: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Info Ribbon -->
+  <div class="top-bar">
+    <div><i class="fa-solid fa-location-dot"></i> Sitaram Nagar Colony, RR Chowrasta, Nizamabad</div>
+    <div>
+      <a href="tel:8143311139"><i class="fa-solid fa-phone"></i> +91 8143311139</a>
+      <a href="mailto:triviksolar06@gmail.com"><i class="fa-solid fa-envelope"></i> triviksolar06@gmail.com</a>
+    </div>
+  </div>
+
+  <!-- Full Bleed Hero Header -->
+  <header class="hero">
+    <span class="badge-pill">Proprietor: V. Laxman Reddy</span>
+    <h1>TRIVIK SOLAR SOLUTIONS</h1>
+    <div class="tagline">"Energy for a Brighter Tomorrow"</div>
+    <p>Delivering high-efficiency rooftop, commercial, and agricultural solar power installations with certified national brand partners.</p>
+    <div class="cta-group">
+      <a href="#quote" class="btn-primary"><i class="fa-solid fa-bolt"></i> Get Free Quote</a>
+      <a href="#calc" class="btn-secondary"><i class="fa-solid fa-calculator"></i> Savings Calculator</a>
+    </div>
+  </header>
+
+  <!-- Main Fluid Container -->
+  <div class="wrapper">
+
+    <!-- Interactive Solar Calculator -->
+    <section class="calc-card" id="calc">
+      <div class="section-header" style="margin-bottom: 20px; text-align: left;">
+        <h2>Estimate Your Solar Savings</h2>
+        <p>Adjust your current monthly electricity bill to see your potential monthly savings & system size</p>
+      </div>
+      <div class="calc-grid">
+        <div>
+          <label style="font-weight: 700; font-size: 1.05rem;">Monthly Electricity Bill: <span id="billVal" class="calc-val">₹4,000</span></label>
+          <input type="range" id="billSlider" min="1000" max="30000" step="500" value="4000" class="calc-slider">
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Slide to set your bill amount</p>
+        </div>
+        <div class="res-box">
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85;">Est. System Needed</p>
+          <div class="big-num" id="systemSize">3 kW</div>
+          <p style="font-size: 0.9rem; margin-top: 8px; color: #34d399;">Potential Monthly Savings: <strong id="savingsVal">~₹3,400</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <div class="section-header">
+      <h2>Complete Renewable Energy Solutions</h2>
+      <p>Custom-engineered solar infrastructure for residential, commercial, and agricultural needs</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=800&q=80" alt="Rooftop Solar" class="card-img">
+        <div class="card-body">
+          <h3>Solar Rooftop Systems</h3>
+          <p>Durable, high-efficiency solar panel configurations designed to eliminate high grid electricity bills for homes and complexes.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=800&q=80" alt="Commercial Installation" class="card-img">
+        <div class="card-body">
+          <h3>Residential & Commercial</h3>
+          <p>Turnkey installations for homes, educational institutes, cold storages, and commercial enterprises across Telangana.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQbbHyJnvQ4Ufc7Cv0oYm7T1h_9dghrmoc-VKlKWiLxr5wVgpMCALsFpyVhEES84DAjv8SYve6iJt6yziw" alt="On-Grid Solutions" class="card-img">
+        <div class="card-body">
+          <h3>On-Grid & Off-Grid Solutions</h3>
+          <p>Grid-tied net-metering systems and off-grid battery storage solutions guaranteeing uninterrupted energy round the clock.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=800&q=80" alt="Solar Fencing" class="card-img">
+        <div class="card-body">
+          <h3>Solar Fencing</h3>
+          <p>Reliable solar-powered electric security fencing systems protecting agricultural land, orchards, and high-security properties.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF-JoPwSCYwdhdRaLggktONmzxjVVs_iYC4uXxJzEpTQ&s=10" alt="Batteries & Inverters" class="card-img">
+        <div class="card-body">
+          <h3>Solar Battery & Inverters</h3>
+          <p>Premium smart inverters and deep-cycle lithium/tubular solar batteries built for long cycle life and high peak performance.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVRHUqbeCqeziUPcSQg_oZf_GJw3lVxma6C-PDAHU8hQ&s=10" alt="Solar AMC Maintenance" class="card-img">
+        <div class="card-body">
+          <h3>Maintenance & AMC</h3>
+          <p>Proactive panel cleaning, routine health checks, thermal diagnostics, and long-term Annual Maintenance Contracts.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Authorised Partners Section -->
+    <section class="partners-wrapper">
+      <div class="section-header" style="margin-bottom: 10px;">
+        <h2>Authorised Brand Partners</h2>
+        <p>We source certified Tier-1 panels, inverters, and components from top tier brands</p>
+      </div>
+
+      <div class="partners-grid">
+        <div class="partner-card" title="LOOM SOLAR">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhXH_C-e4bWEsei3zeKl7kFMW8inI51nOA8yEN5L5_lw&s=10" alt="Loom Solar">
+        </div>
+        <div class="partner-card" title="ADANI SOLAR">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvoeEjMGM7dIGVGpON0L102-QOejqVgweJmeHbY1r0gg&s=10" alt="Adani Solar">
+        </div>
+        <div class="partner-card" title="GAUTAM SOLAR">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxk_OLsfhupRz02rVHpgy7k2yS_xxKmi_5yynji3iMUQ&s=10" alt="Gautam Solar">
+        </div>
+        <div class="partner-card" title="TATA POWER SOLAR">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLX08aY44ZhVU_4UIvO9420s2vmJO-4toXpk8vQyxaoA&s=10" alt="Tata Solar">
+        </div>
+        <div class="partner-card" title="WAAREE ENERGIES">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSohzrTXjd6hll6nJenFnV8C8sX9VRq0fEU8jId9NXebw&s=10" alt="Waaree">
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Details & Inquiry Form -->
+    <section class="contact-grid" id="quote">
+      <div class="info-card">
+        <h3 style="font-size: 1.4rem; color: var(--deep-navy); margin-bottom: 20px; font-weight: 800;">Contact Information</h3>
+        
+        <div class="info-item">
+          <i class="fa-solid fa-user-check"></i>
+          <div>
+            <strong style="color: var(--deep-navy);">Proprietor</strong>
+            <p>V. Laxman Reddy</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <i class="fa-solid fa-phone-volume"></i>
+          <div>
+            <strong style="color: var(--deep-navy);">Phone Numbers</strong>
+            <p><a href="tel:8143311139" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">81433 11139</a></p>
+            <p><a href="tel:7093599600" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">70935 99600</a></p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <i class="fa-solid fa-envelope-open-text"></i>
+          <div>
+            <strong style="color: var(--deep-navy);">Email Address</strong>
+            <p><a href="mailto:triviksolar06@gmail.com" style="color: var(--primary-green); font-weight: 600; text-decoration: none;">triviksolar06@gmail.com</a></p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <div>
+            <strong style="color: var(--deep-navy);">Office Address</strong>
+            <p>Sitaram Nagar Colony, RR Chowrasta,<br>Nizamabad - 503001, Telangana</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3 style="font-size: 1.4rem; color: var(--deep-navy); margin-bottom: 16px; font-weight: 800;">Request Site Survey</h3>
+        <form onsubmit="alert('Thank you! Trivik Solar team will call you back shortly.'); return false;">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" required placeholder="e.g. Laxman Reddy">
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="tel" required placeholder="10-digit phone number">
+          </div>
+          <div class="form-group">
+            <label>Required Solar Service</label>
+            <select>
+              <option>Solar Rooftop Systems</option>
+              <option>Residential / Commercial Installation</option>
+              <option>On-Grid / Off-Grid Solutions</option>
+              <option>Solar Fencing</option>
+              <option>Solar Battery & Inverters</option>
+              <option>Maintenance & AMC</option>
+            </select>
+          </div>
+          <button type="submit" class="submit-btn"><i class="fa-solid fa-paper-plane"></i> Submit Requirement</button>
+        </form>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Floating Quick WhatsApp Connect -->
+  <a href="https://wa.me/918143311139?text=Hi%20Trivik%20Solar,%20I%20want%20a%20solar%20quote" class="floating-btn" target="_blank" title="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Height Auto-Adjuster & Calculator Script -->
+  <script>
+    // Height update trigger to continuously adjust container on mobile
+    function updateHeight() {
+      const height = Math.max(
+        document.body.scrollHeight, 
+        document.body.offsetHeight, 
+        document.documentElement.clientHeight, 
+        document.documentElement.scrollHeight, 
+        document.documentElement.offsetHeight
+      );
+      window.parent.postMessage({ frameHeight: height }, '*');
+    }
+
+    window.addEventListener('load', updateHeight);
+    window.addEventListener('resize', updateHeight);
+    setInterval(updateHeight, 1000); // Continuous check to prevent cutoffs on slow-loading images
+
+    // Interactive Calculator Logic
+    const slider = document.getElementById('billSlider');
+    const billVal = document.getElementById('billVal');
+    const systemSize = document.getElementById('systemSize');
+    const savingsVal = document.getElementById('savingsVal');
+
+    slider.addEventListener('input', function() {
+      const val = parseInt(this.value);
+      billVal.innerText = '₹' + val.toLocaleString('en-IN');
+      
+      let kw = Math.max(1, Math.round(val / 1300));
+      let savings = Math.round(val * 0.85);
+
+      systemSize.innerText = kw + ' kW';
+      savingsVal.innerText = '~₹' + savings.toLocaleString('en-IN');
+      updateHeight();
+    });
+  </script>
+
+</body>
+</html>
